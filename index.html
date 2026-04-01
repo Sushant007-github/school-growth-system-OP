@@ -4,11 +4,9 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>School Growth System - Grow Your Admissions</title>
-<script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
 
-<!-- SUPABASE CONFIG — Replace with your values from supabase.com -->
 <script>
   var SUPABASE_URL = 'PASTE_YOUR_SUPABASE_URL_HERE';
   var SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
@@ -17,188 +15,201 @@
     if (SUPABASE_URL.indexOf('PASTE') === -1) {
       sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     }
-  } catch(e) { console.warn('Supabase not configured. Using local mode.'); }
+  } catch(e) { console.warn('Supabase not ready'); }
 </script>
 
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: 'Inter', sans-serif; background: #f9f9fc; color: #1a1c1e; -webkit-font-smoothing: antialiased; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:#f9f9fc;color:#1a1c1e;-webkit-font-smoothing:antialiased;}
 
-.nav-wrap { background: #f3f3f6; box-shadow: 0 1px 4px rgba(0,0,0,0.08); position: relative; z-index: 50; }
-.nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; max-width: 1400px; margin: 0 auto; }
-.nav-logo { font-size: 15px; font-weight: 900; color: #031635; text-transform: uppercase; letter-spacing: -0.03em; line-height: 1.2; }
-.nav-logo span { color: #fb7800; }
-.nav-links { display: flex; gap: 28px; }
-.nav-links a { color: #1a2b4b; font-weight: 500; text-decoration: none; font-size: 15px; }
-.nav-links a.act { color: #fb7800; font-weight: 700; border-bottom: 2px solid #fb7800; padding-bottom: 2px; }
-.nav-right { display: flex; align-items: center; gap: 10px; }
-.btn-login { background: #fb7800; color: #fff; border: none; padding: 9px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
-.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
-.hamburger span { display: block; width: 22px; height: 2px; background: #031635; border-radius: 2px; transition: all 0.3s; }
-.mob-nav { display: none; background: #f3f3f6; border-top: 1px solid #e5e5e5; }
-.mob-nav a { display: block; padding: 13px 20px; color: #1a2b4b; font-weight: 500; text-decoration: none; border-bottom: 1px solid #eee; font-size: 15px; }
-.mob-nav-btn { display: block; margin: 12px 16px 16px; background: #fb7800; color: #fff; border: none; padding: 13px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; font-family: inherit; width: calc(100% - 32px); }
-.mob-nav.open { display: block; }
+/* NAV */
+.nav{background:#f3f3f6;box-shadow:0 1px 4px rgba(0,0,0,0.08);position:relative;z-index:50;}
+.nav-in{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:1400px;margin:0 auto;}
+.logo{font-size:15px;font-weight:900;color:#031635;text-transform:uppercase;letter-spacing:-0.03em;line-height:1.2;}
+.logo span{color:#fb7800;}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{color:#1a2b4b;font-weight:500;text-decoration:none;font-size:15px;}
+.nav-links a.act{color:#fb7800;font-weight:700;border-bottom:2px solid #fb7800;padding-bottom:2px;}
+.nav-r{display:flex;align-items:center;gap:10px;}
+.btn-login{background:#fb7800;color:#fff;border:none;padding:9px 20px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.ham span{display:block;width:22px;height:2px;background:#031635;border-radius:2px;transition:all 0.3s;}
+.mob-nav{display:none;background:#f3f3f6;border-top:1px solid #e5e5e5;}
+.mob-nav a{display:block;padding:13px 20px;color:#1a2b4b;font-weight:500;text-decoration:none;border-bottom:1px solid #eee;font-size:15px;}
+.mob-btn{display:block;margin:12px 16px 16px;background:#fb7800;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;width:calc(100% - 32px);}
+.mob-nav.open{display:block;}
 
-.hero { background: linear-gradient(135deg, #031635 0%, #1a2b4b 100%); padding: 60px 20px 80px; }
-.hero-in { max-width: 960px; margin: 0 auto; }
-.hero-badge { display: inline-block; background: rgba(255,255,255,0.1); color: #ffb68b; font-size: 11px; font-weight: 700; padding: 6px 16px; border-radius: 99px; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 22px; border: 1px solid rgba(255,255,255,0.15); }
-.hero h1 { font-size: clamp(32px, 8vw, 64px); font-weight: 900; color: #fff; line-height: 1.08; margin-bottom: 18px; letter-spacing: -0.025em; }
-.hero h1 span { color: #fb7800; }
-.hero-desc { font-size: 17px; color: #8293b8; margin-bottom: 32px; max-width: 540px; line-height: 1.7; }
-.hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
-.btn-ora { background: #fb7800; color: #fff; border: none; padding: 14px 26px; border-radius: 10px; font-weight: 700; font-size: 16px; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 8px; }
-.btn-wht { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.3); padding: 14px 26px; border-radius: 10px; font-weight: 700; font-size: 16px; cursor: pointer; font-family: inherit; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 24px; }
-.h-stat .num { font-size: 24px; font-weight: 900; color: #fb7800; }
-.h-stat .lbl { font-size: 14px; color: #8293b8; }
+/* HERO */
+.hero{background:linear-gradient(135deg,#031635,#1a2b4b);padding:60px 20px 80px;}
+.hero-in{max-width:960px;margin:0 auto;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.1);color:#ffb68b;font-size:11px;font-weight:700;padding:6px 16px;border-radius:99px;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:22px;border:1px solid rgba(255,255,255,0.15);}
+.hero h1{font-size:clamp(32px,8vw,64px);font-weight:900;color:#fff;line-height:1.08;margin-bottom:18px;letter-spacing:-0.025em;}
+.hero h1 span{color:#fb7800;}
+.hero-desc{font-size:17px;color:#8293b8;margin-bottom:32px;max-width:540px;line-height:1.7;}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px;}
+.btn-ora{background:#fb7800;color:#fff;border:none;padding:14px 26px;border-radius:10px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px;}
+.btn-wht{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.3);padding:14px 26px;border-radius:10px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:24px;}
+.h-stat .num{font-size:24px;font-weight:900;color:#fb7800;}
+.h-stat .lbl{font-size:14px;color:#8293b8;}
 
-.sec { padding: 70px 20px; }
-.sec-in { max-width: 1100px; margin: 0 auto; }
-.sec-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 5px 14px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
-.b-ora { background: #fff3e8; color: #fb7800; }
-.b-blu { background: #e8edf7; color: #031635; }
-.sec h2 { font-size: clamp(26px, 5vw, 44px); font-weight: 900; color: #031635; margin-bottom: 10px; letter-spacing: -0.02em; }
-.sec-sub { color: #44474e; font-size: 17px; }
+/* SECTIONS */
+.sec{padding:70px 20px;}
+.sec-in{max-width:1100px;margin:0 auto;}
+.sec-badge{display:inline-block;font-size:11px;font-weight:700;padding:5px 14px;border-radius:99px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px;}
+.b-ora{background:#fff3e8;color:#fb7800;}
+.b-blu{background:#e8edf7;color:#031635;}
+.sec h2{font-size:clamp(26px,5vw,44px);font-weight:900;color:#031635;margin-bottom:10px;letter-spacing:-0.02em;}
+.sec-sub{color:#44474e;font-size:17px;}
 
-.feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; margin-top: 44px; }
-.feat-card { padding: 32px; border-radius: 18px; }
-.fc-light { background: #fff; border-top: 4px solid #fb7800; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
-.fc-dark { background: #031635; box-shadow: 0 8px 40px rgba(3,22,53,0.25); }
-.fc-light2 { background: #fff; border-top: 4px solid #031635; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
-.card-ico { width: 50px; height: 50px; border-radius: 13px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; font-size: 22px; }
-.ico-dk { background: #031635; }
-.ico-or { background: #fb7800; }
-.feat-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
-.fc-light h3, .fc-light2 h3 { color: #031635; }
-.fc-dark h3 { color: #fff; }
-.feat-card p { font-size: 14px; line-height: 1.7; }
-.fc-light p, .fc-light2 p { color: #44474e; }
-.fc-dark p { color: #8293b8; }
-.card-tag { margin-top: 14px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fb7800; }
-.fc-light2 .card-tag { color: #031635; }
+/* FEATURE CARDS */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;margin-top:44px;}
+.feat-card{padding:32px;border-radius:18px;}
+.fc-light{background:#fff;border-top:4px solid #fb7800;box-shadow:0 4px 24px rgba(0,0,0,0.06);}
+.fc-dark{background:#031635;box-shadow:0 8px 40px rgba(3,22,53,0.25);}
+.fc-light2{background:#fff;border-top:4px solid #031635;box-shadow:0 4px 24px rgba(0,0,0,0.06);}
+.card-ico{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:22px;}
+.ico-dk{background:#031635;}
+.ico-or{background:#fb7800;}
+.feat-card h3{font-size:18px;font-weight:700;margin-bottom:10px;}
+.fc-light h3,.fc-light2 h3{color:#031635;}
+.fc-dark h3{color:#fff;}
+.feat-card p{font-size:14px;line-height:1.7;}
+.fc-light p,.fc-light2 p{color:#44474e;}
+.fc-dark p{color:#8293b8;}
+.card-tag{margin-top:14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#fb7800;}
+.fc-light2 .card-tag{color:#031635;}
 
-.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; max-width: 800px; margin: 36px auto 0; }
-.step-card { background: #fff; padding: 28px 20px; border-radius: 16px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
-.step-num { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; color: #fff; margin: 0 auto 16px; }
-.step-card h4 { font-size: 15px; font-weight: 700; color: #031635; margin-bottom: 8px; }
-.step-card p { font-size: 13px; color: #44474e; line-height: 1.6; }
+/* STEPS */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;max-width:800px;margin:36px auto 0;}
+.step-card{background:#fff;padding:28px 20px;border-radius:16px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,0.05);}
+.step-num{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;margin:0 auto 16px;}
+.step-card h4{font-size:15px;font-weight:700;color:#031635;margin-bottom:8px;}
+.step-card p{font-size:13px;color:#44474e;line-height:1.6;}
 
-.price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 1000px; margin: 44px auto 0; align-items: start; }
-.plan { padding: 32px; border-radius: 20px; }
-.plan-free, .plan-grow { background: #f3f3f6; }
-.plan-pro { background: #031635; box-shadow: 0 12px 40px rgba(3,22,53,0.25); position: relative; }
-.pop-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #fb7800; color: #fff; font-size: 10px; font-weight: 700; padding: 5px 18px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.1em; white-space: nowrap; }
-.plan-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
-.plan-free .plan-lbl, .plan-grow .plan-lbl { color: #031635; }
-.plan-pro .plan-lbl { color: #fb7800; margin-top: 10px; }
-.plan-price { font-size: 38px; font-weight: 900; margin-bottom: 4px; }
-.plan-free .plan-price, .plan-grow .plan-price { color: #031635; }
-.plan-pro .plan-price { color: #fff; }
-.plan-price sub { font-size: 16px; font-weight: 400; opacity: 0.5; vertical-align: middle; }
-.plan-desc { font-size: 13px; margin-bottom: 22px; }
-.plan-free .plan-desc, .plan-grow .plan-desc { color: #44474e; }
-.plan-pro .plan-desc { color: #8293b8; }
-.plan-feats { list-style: none; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; }
-.plan-feats li { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-.plan-free .plan-feats li, .plan-grow .plan-feats li { color: #1a1c1e; }
-.plan-pro .plan-feats li { color: #fff; }
-.plan-feats li.no { opacity: 0.4; }
-.fck { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px; font-weight: 900; color: #fff; }
-.fck-g { background: #16a34a; }
-.fck-o { background: #fb7800; }
-.fck-x { background: #bbb; }
-.btn-outline { width: 100%; padding: 13px; border-radius: 12px; border: 2px solid #031635; background: transparent; color: #031635; font-weight: 700; font-size: 15px; cursor: pointer; font-family: inherit; transition: all 0.2s; }
-.btn-outline:hover { background: #031635; color: #fff; }
-.btn-pro { width: 100%; padding: 14px; border-radius: 12px; background: #fb7800; color: #fff; border: none; font-weight: 900; font-size: 16px; cursor: pointer; font-family: inherit; }
+/* PRICING */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1000px;margin:44px auto 0;align-items:start;}
+.plan{padding:32px;border-radius:20px;}
+.plan-free,.plan-grow{background:#f3f3f6;}
+.plan-pro{background:#031635;box-shadow:0 12px 40px rgba(3,22,53,0.25);position:relative;}
+.pop-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#fb7800;color:#fff;font-size:10px;font-weight:700;padding:5px 18px;border-radius:99px;text-transform:uppercase;letter-spacing:0.1em;white-space:nowrap;}
+.plan-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;}
+.plan-free .plan-lbl,.plan-grow .plan-lbl{color:#031635;}
+.plan-pro .plan-lbl{color:#fb7800;margin-top:10px;}
+.plan-price{font-size:38px;font-weight:900;margin-bottom:4px;}
+.plan-free .plan-price,.plan-grow .plan-price{color:#031635;}
+.plan-pro .plan-price{color:#fff;}
+.plan-price sub{font-size:16px;font-weight:400;opacity:0.5;vertical-align:middle;}
+.plan-desc{font-size:13px;margin-bottom:22px;}
+.plan-free .plan-desc,.plan-grow .plan-desc{color:#44474e;}
+.plan-pro .plan-desc{color:#8293b8;}
+.plan-feats{list-style:none;margin-bottom:24px;display:flex;flex-direction:column;gap:10px;}
+.plan-feats li{display:flex;align-items:center;gap:10px;font-size:14px;}
+.plan-free .plan-feats li,.plan-grow .plan-feats li{color:#1a1c1e;}
+.plan-pro .plan-feats li{color:#fff;}
+.plan-feats li.no{opacity:0.4;}
+.fck{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:900;color:#fff;}
+.fck-g{background:#16a34a;}
+.fck-o{background:#fb7800;}
+.fck-x{background:#bbb;}
+.btn-outline{width:100%;padding:13px;border-radius:12px;border:2px solid #031635;background:transparent;color:#031635;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;}
+.btn-pro{width:100%;padding:14px;border-radius:12px;background:#fb7800;color:#fff;border:none;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;}
 
-.contact-box { background: #fff; padding: 32px; border-radius: 20px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); max-width: 640px; margin: 0 auto; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.fg { margin-bottom: 14px; }
-.fg label { display: block; font-size: 13px; font-weight: 600; color: #1a2b4b; margin-bottom: 5px; }
-.fg input, .fg select { width: 100%; padding: 11px 14px; border: 1.5px solid #c5c6cf; border-radius: 8px; font-size: 14px; font-family: inherit; outline: none; transition: border 0.2s; background: #fff; color: #1a1c1e; }
-.fg input:focus, .fg select:focus { border-color: #fb7800; }
+/* CONTACT */
+.con-box{background:#fff;padding:32px;border-radius:20px;box-shadow:0 4px 24px rgba(0,0,0,0.06);max-width:640px;margin:0 auto;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg{margin-bottom:14px;}
+.fg label{display:block;font-size:13px;font-weight:600;color:#1a2b4b;margin-bottom:5px;}
+.fg input,.fg select{width:100%;padding:11px 14px;border:1.5px solid #c5c6cf;border-radius:8px;font-size:14px;font-family:inherit;outline:none;transition:border 0.2s;background:#fff;color:#1a1c1e;}
+.fg input:focus,.fg select:focus{border-color:#fb7800;}
+.ok-msg{background:#f0fdf4;color:#15803d;padding:14px 18px;border-radius:10px;font-weight:600;text-align:center;margin-bottom:16px;display:none;font-size:14px;}
 
-.cta-sec { background: #031635; padding: 70px 20px; text-align: center; }
-.cta-sec h2 { font-size: clamp(26px, 6vw, 52px); font-weight: 900; color: #fff; margin-bottom: 14px; letter-spacing: -0.02em; }
-.cta-sec p { color: #8293b8; font-size: 17px; margin-bottom: 36px; }
-.btn-cta { background: #fb7800; color: #fff; border: none; padding: 16px 40px; border-radius: 14px; font-weight: 900; font-size: 20px; cursor: pointer; font-family: inherit; }
-.cta-trust { color: rgba(255,255,255,0.25); font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; margin-top: 20px; }
+/* CTA */
+.cta-sec{background:#031635;padding:70px 20px;text-align:center;}
+.cta-sec h2{font-size:clamp(26px,6vw,52px);font-weight:900;color:#fff;margin-bottom:14px;letter-spacing:-0.02em;}
+.cta-sec p{color:#8293b8;font-size:17px;margin-bottom:36px;}
+.btn-cta{background:#fb7800;color:#fff;border:none;padding:16px 40px;border-radius:14px;font-weight:900;font-size:20px;cursor:pointer;font-family:inherit;}
+.cta-trust{color:rgba(255,255,255,0.25);font-size:11px;text-transform:uppercase;letter-spacing:0.18em;margin-top:20px;}
 
-.footer { background: #031635; padding: 52px 20px 24px; border-top: 1px solid rgba(255,255,255,0.07); }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; max-width: 1100px; margin: 0 auto 36px; }
-.f-brand { font-size: 17px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: -0.03em; margin-bottom: 10px; }
-.f-desc { color: #8293b8; font-size: 13px; line-height: 1.7; max-width: 320px; margin-bottom: 18px; }
-.btn-wa { display: inline-flex; align-items: center; gap: 7px; background: #16a34a; color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 13px; }
-.f-col-ttl { color: #fb7800; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
-.f-links { display: flex; flex-direction: column; gap: 10px; }
-.f-links a { color: #8293b8; text-decoration: none; font-size: 14px; }
-.f-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 20px; text-align: center; color: rgba(255,255,255,0.25); font-size: 12px; max-width: 1100px; margin: 0 auto; }
+/* FOOTER */
+.footer{background:#031635;padding:52px 20px 24px;border-top:1px solid rgba(255,255,255,0.07);}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;max-width:1100px;margin:0 auto 36px;}
+.f-brand{font-size:17px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:-0.03em;margin-bottom:10px;}
+.f-desc{color:#8293b8;font-size:13px;line-height:1.7;max-width:320px;margin-bottom:18px;}
+.btn-wa{display:inline-flex;align-items:center;gap:7px;background:#16a34a;color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none;font-size:13px;}
+.f-ttl{color:#fb7800;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;}
+.f-links{display:flex;flex-direction:column;gap:10px;}
+.f-links a{color:#8293b8;text-decoration:none;font-size:14px;}
+.foot-btm{border-top:1px solid rgba(255,255,255,0.07);padding-top:20px;text-align:center;color:rgba(255,255,255,0.25);font-size:12px;max-width:1100px;margin:0 auto;}
 
-.admin-wrap { min-height: 100vh; background: #f3f3f6; display: none; }
-.admin-nav { background: #031635; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; }
-.admin-brand { color: #fff; font-weight: 900; font-size: 15px; text-transform: uppercase; letter-spacing: -0.02em; }
-.admin-sub { color: #8293b8; font-size: 11px; margin-top: 2px; }
-.btn-logout { background: rgba(255,255,255,0.1); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 13px; }
-.admin-body { max-width: 1200px; margin: 0 auto; padding: 20px 16px; }
-.stats-grid { display: grid; gap: 12px; margin-bottom: 20px; }
-.stat-card { background: #fff; border-radius: 12px; padding: 18px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-.stat-num { font-size: 30px; font-weight: 900; color: #031635; }
-.stat-lbl { font-size: 13px; color: #666; font-weight: 500; margin-top: 2px; }
-.action-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.filter-grp { display: flex; gap: 8px; flex-wrap: wrap; }
-.btn-f { padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; border: 1px solid #ddd; background: #fff; color: #031635; font-family: inherit; transition: all 0.2s; }
-.btn-f.on { background: #031635; color: #fff; border-color: #031635; }
-.action-grp { display: flex; gap: 8px; }
-.btn-add { background: #fb7800; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
-.btn-exp { background: #fff; color: #031635; border: 1px solid #ddd; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
-.loading-box { text-align: center; padding: 48px 20px; color: #999; font-size: 15px; display: none; }
-.lead-card { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); border: 1px solid #f0f0f0; }
-.lc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-.lc-name { font-weight: 700; color: #031635; font-size: 16px; }
-.lc-phone { color: #fb7800; font-weight: 700; font-size: 14px; text-decoration: none; display: block; margin-bottom: 4px; }
-.lc-meta { color: #666; font-size: 13px; margin-bottom: 3px; }
-.lc-note { color: #666; font-size: 12px; font-style: italic; margin-bottom: 6px; }
-.lc-date { color: #bbb; font-size: 11px; margin-bottom: 12px; }
-.lc-acts { display: flex; flex-wrap: wrap; gap: 7px; }
-.lc-acts button { padding: 7px 11px; border-radius: 7px; border: none; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit; }
-.badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
-.b-new { background: #dbeafe; color: #1d4ed8; }
-.b-con { background: #fef9c3; color: #a16207; }
-.b-vis { background: #dcfce7; color: #15803d; }
-.b-reg { background: #ede9fe; color: #6d28d9; }
-.empty-st { text-align: center; padding: 52px 20px; background: #fff; border-radius: 16px; color: #999; font-size: 15px; }
+/* ADMIN */
+.adm{min-height:100vh;background:#f3f3f6;display:none;}
+.adm-nav{background:#031635;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:40;}
+.adm-brand{color:#fff;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:-0.02em;}
+.adm-sub{color:#8293b8;font-size:11px;margin-top:2px;}
+.btn-logout{background:rgba(255,255,255,0.1);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px;}
+.adm-body{max-width:1200px;margin:0 auto;padding:20px 16px;}
+.stats-grid{display:grid;gap:12px;margin-bottom:20px;}
+.stat-card{background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 2px 10px rgba(0,0,0,0.05);}
+.stat-num{font-size:30px;font-weight:900;color:#031635;}
+.stat-lbl{font-size:13px;color:#666;font-weight:500;margin-top:2px;}
+.act-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.filt-grp{display:flex;gap:8px;flex-wrap:wrap;}
+.btn-f{padding:8px 14px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;border:1px solid #ddd;background:#fff;color:#031635;font-family:inherit;}
+.btn-f.on{background:#031635;color:#fff;border-color:#031635;}
+.act-grp{display:flex;gap:8px;}
+.btn-add{background:#fb7800;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;}
+.btn-exp{background:#fff;color:#031635;border:1px solid #ddd;padding:8px 12px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;}
+.ld-box{text-align:center;padding:48px 20px;color:#999;font-size:15px;display:none;}
+.lc{background:#fff;border-radius:14px;padding:18px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,0.04);border:1px solid #f0f0f0;}
+.lc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.lc-name{font-weight:700;color:#031635;font-size:16px;}
+.lc-ph{color:#fb7800;font-weight:700;font-size:14px;text-decoration:none;display:block;margin-bottom:4px;}
+.lc-meta{color:#666;font-size:13px;margin-bottom:3px;}
+.lc-note{color:#666;font-size:12px;font-style:italic;margin-bottom:6px;}
+.lc-date{color:#bbb;font-size:11px;margin-bottom:12px;}
+.lc-acts{display:flex;flex-wrap:wrap;gap:7px;}
+.lc-acts button{padding:7px 11px;border-radius:7px;border:none;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;}
+.empty-st{text-align:center;padding:52px 20px;background:#fff;border-radius:16px;color:#999;font-size:15px;}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;}
+.b-new{background:#dbeafe;color:#1d4ed8;}
+.b-con{background:#fef9c3;color:#a16207;}
+.b-vis{background:#dcfce7;color:#15803d;}
+.b-reg{background:#ede9fe;color:#6d28d9;}
 
-.modal-ov { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 16px; }
-.modal-ov.open { display: flex; }
-.modal-box { background: #fff; border-radius: 18px; width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.2); }
-.modal-box.sm { max-width: 380px; }
-.modal-hd { padding: 20px 24px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: flex-start; }
-.modal-ttl { font-size: 19px; font-weight: 900; color: #031635; }
-.modal-sub { font-size: 13px; color: #999; margin-top: 3px; }
-.modal-cls { background: none; border: none; font-size: 26px; color: #bbb; cursor: pointer; line-height: 1; padding: 0 4px; font-family: inherit; flex-shrink: 0; }
-.modal-bd { padding: 24px; }
-.err-box { background: #fef2f2; color: #b91c1c; padding: 12px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 14px; display: none; }
-.ok-msg { background: #f0fdf4; color: #15803d; padding: 14px 18px; border-radius: 10px; font-weight: 600; text-align: center; margin-bottom: 16px; display: none; font-size: 14px; }
+/* MODALS */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;}
+.modal-ov.open{display:flex;}
+.modal-box{background:#fff;border-radius:18px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,0.2);}
+.modal-box.sm{max-width:380px;}
+.modal-hd{padding:20px 24px;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:flex-start;}
+.modal-ttl{font-size:19px;font-weight:900;color:#031635;}
+.modal-sub{font-size:13px;color:#999;margin-top:3px;}
+.modal-cls{background:none;border:none;font-size:26px;color:#bbb;cursor:pointer;line-height:1;padding:0 4px;font-family:inherit;flex-shrink:0;}
+.modal-bd{padding:24px;}
+.err-box{background:#fef2f2;color:#b91c1c;padding:12px 14px;border-radius:8px;font-size:13px;font-weight:600;margin-bottom:14px;display:none;}
 
-.toast { position: fixed; bottom: 28px; left: 16px; right: 16px; max-width: 340px; margin: 0 auto; background: #031635; color: #fff; padding: 14px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; z-index: 9999; opacity: 0; transform: translateY(14px); transition: all 0.3s; pointer-events: none; }
-.toast.show { opacity: 1; transform: translateY(0); }
-.t-ok { background: #15803d; }
-.t-err { background: #b91c1c; }
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:16px;right:16px;max-width:340px;margin:0 auto;background:#031635;color:#fff;padding:14px 20px;border-radius:10px;font-size:14px;font-weight:600;z-index:9999;opacity:0;transform:translateY(14px);transition:all 0.3s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+.t-ok{background:#15803d;}
+.t-err{background:#b91c1c;}
 
-.spin { display: inline-block; width: 15px; height: 15px; border: 2px solid rgba(255,255,255,0.35); border-top-color: #fff; border-radius: 50%; animation: sp 0.7s linear infinite; vertical-align: -3px; margin-right: 6px; }
-@keyframes sp { to { transform: rotate(360deg); } }
+/* SPINNER */
+.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,0.35);border-top-color:#fff;border-radius:50%;animation:sp 0.7s linear infinite;vertical-align:-3px;margin-right:6px;}
+@keyframes sp{to{transform:rotate(360deg);}}
 
-@media (max-width: 767px) {
-  .nav-links { display: none; }
-  .hamburger { display: flex; }
-  .footer-grid { grid-template-columns: 1fr; }
-  .form-row { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: 1fr 1fr; }
+/* RESPONSIVE */
+@media(max-width:767px){
+  .nav-links{display:none;}
+  .ham{display:flex;}
+  .foot-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
 }
-@media (min-width: 768px) {
-  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+@media(min-width:768px){
+  .stats-grid{grid-template-columns:repeat(4,1fr);}
 }
 </style>
 </head>
@@ -207,18 +218,18 @@ body { font-family: 'Inter', sans-serif; background: #f9f9fc; color: #1a1c1e; -w
 <div class="toast" id="toast"></div>
 
 <!-- NAV -->
-<nav class="nav-wrap" id="mainNav">
-  <div class="nav-inner">
-    <div class="nav-logo">School<br/><span>Growth System</span></div>
+<nav class="nav" id="mainNav">
+  <div class="nav-in">
+    <div class="logo">School<br/><span>Growth System</span></div>
     <div class="nav-links">
       <a href="#home" class="act">Home</a>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <a href="#contact">Contact</a>
     </div>
-    <div class="nav-right">
+    <div class="nav-r">
       <button class="btn-login" onclick="openMod('loginMod')">Login</button>
-      <button class="hamburger" onclick="togNav()" id="hamBtn">
+      <button class="ham" onclick="togNav()" id="hamBtn">
         <span id="hh1"></span><span id="hh2"></span><span id="hh3"></span>
       </button>
     </div>
@@ -228,19 +239,18 @@ body { font-family: 'Inter', sans-serif; background: #f9f9fc; color: #1a1c1e; -w
     <a href="#features" onclick="closeNav()">Features</a>
     <a href="#pricing" onclick="closeNav()">Pricing</a>
     <a href="#contact" onclick="closeNav()">Contact</a>
-    <button class="mob-nav-btn" onclick="openMod('leadMod'); closeNav();">Get Free Demo</button>
+    <button class="mob-btn" onclick="openMod('leadMod');closeNav();">Get Free Demo</button>
   </div>
 </nav>
 
-<!-- LANDING -->
+<!-- LANDING PAGE -->
 <div id="landingPage">
 
-<!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-in">
     <div class="hero-badge">Modernizing Preschool Enrollment in India</div>
     <h1>Get More Admissions.<br/><span>Spend Less Effort.</span></h1>
-    <p class="hero-desc">The all-in-one inquiry system for preschools and daycare centers. Automate your leads, WhatsApp follow-ups, and admissions tracking — in minutes.</p>
+    <p class="hero-desc">The all-in-one inquiry system for preschools and daycare centers. Automate your leads, WhatsApp follow-ups, and admissions tracking in minutes.</p>
     <div class="hero-btns">
       <button class="btn-ora" onclick="openMod('leadMod')">Get Free Demo &rarr;</button>
       <button class="btn-wht" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">See Pricing &#8595;</button>
@@ -253,107 +263,102 @@ body { font-family: 'Inter', sans-serif; background: #f9f9fc; color: #1a1c1e; -w
   </div>
 </section>
 
-<!-- FEATURES -->
 <section class="sec" style="background:#f3f3f6;" id="features">
   <div class="sec-in">
-    <div style="text-align:center; margin-bottom:4px;">
+    <div style="text-align:center;margin-bottom:4px;">
       <span class="sec-badge b-ora">Why Schools Love Us</span>
       <h2 style="margin-top:12px;">Everything Your School Needs</h2>
-      <p class="sec-sub">One system. All admissions, leads, WhatsApp — automated.</p>
+      <p class="sec-sub">One system. All admissions, leads, WhatsApp automated.</p>
     </div>
     <div class="feat-grid">
       <div class="feat-card fc-light">
         <div class="card-ico ico-dk">&#128203;</div>
         <h3>Smart Inquiry Form</h3>
-        <p>Beautiful branded forms on mobile and desktop. Auto-capture parent name, phone, child age, and program interest — every lead, zero leakage.</p>
+        <p>Beautiful branded forms on mobile and desktop. Auto-capture parent name, phone, child age and program interest. Every lead, zero leakage.</p>
         <div class="card-tag">Zero lead leakage</div>
       </div>
       <div class="feat-card fc-dark">
         <div class="card-ico ico-or">&#128241;</div>
         <h3>WhatsApp Automation</h3>
-        <p>Instantly send Thank You messages, PDF brochures, and tour booking links the moment a parent submits the inquiry form. 24/7, automatic.</p>
-        <div class="card-tag">Instant reply, every time</div>
+        <p>Instantly send Thank You messages, PDF brochures and tour booking links the moment a parent submits the form. 24/7, automatic.</p>
+        <div class="card-tag">Instant reply every time</div>
       </div>
       <div class="feat-card fc-light2">
         <div class="card-ico ico-or">&#128269;</div>
         <h3>Admin Lead Tracker</h3>
-        <p>Simple CRM for your front desk. See who inquired, who visited, who paid registration. Follow up with one tap. No tech skills needed.</p>
+        <p>Simple CRM for your front desk. See who inquired, who visited, who paid. Follow up with one tap. No tech skills needed.</p>
         <div class="card-tag">Built for non-tech staff</div>
       </div>
     </div>
-    <div style="margin-top:64px; text-align:center;">
-      <h3 style="font-size:clamp(22px,4vw,34px); font-weight:900; color:#031635; margin-bottom:8px;">How It Works in 3 Steps</h3>
-      <p style="color:#44474e; font-size:16px; margin-bottom:0;">From zero to admissions growth in one day.</p>
+    <div style="margin-top:64px;text-align:center;">
+      <h3 style="font-size:clamp(22px,4vw,34px);font-weight:900;color:#031635;margin-bottom:8px;">How It Works in 3 Steps</h3>
+      <p style="color:#44474e;font-size:16px;">From zero to admissions growth in one day.</p>
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num" style="background:#fb7800;">1</div>
           <h4>We Set Up Your Form</h4>
-          <p>We create your branded inquiry form in 24 hours. Zero tech skills needed from your side.</p>
+          <p>We create your branded inquiry form in 24 hours. Zero tech skills needed.</p>
         </div>
         <div class="step-card">
           <div class="step-num" style="background:#031635;">2</div>
           <h4>Parents Fill the Form</h4>
-          <p>Share on Facebook, Instagram, WhatsApp. Any parent can fill it in 60 seconds from any phone.</p>
+          <p>Share on Facebook, Instagram, WhatsApp. Any parent fills it in 60 seconds.</p>
         </div>
         <div class="step-card">
           <div class="step-num" style="background:#fb7800;">3</div>
           <h4>You Track and Convert</h4>
-          <p>Log in to your dashboard. See all leads, update status, and never miss a follow-up again.</p>
+          <p>Log in to your dashboard. See all leads, update status, never miss a follow-up.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PRICING -->
 <section class="sec" style="background:#fff;" id="pricing">
   <div class="sec-in">
-    <div style="text-align:center; margin-bottom:4px;">
+    <div style="text-align:center;margin-bottom:4px;">
       <span class="sec-badge b-blu">Transparent Pricing</span>
       <h2 style="margin-top:12px;">Simple, Scalable Pricing</h2>
       <p class="sec-sub">No hidden charges. Cancel anytime.</p>
     </div>
     <div class="price-grid">
-      <!-- Basic -->
       <div class="plan plan-free">
         <div class="plan-lbl">Basic</div>
         <div class="plan-price">Free</div>
         <div class="plan-desc">Perfect to get started</div>
         <ul class="plan-feats">
-          <li><span class="fck fck-g">&#10003;</span> 50 Leads per month</li>
-          <li><span class="fck fck-g">&#10003;</span> Inquiry Form</li>
-          <li><span class="fck fck-g">&#10003;</span> Admin Dashboard</li>
-          <li class="no"><span class="fck fck-x">&#10007;</span> WhatsApp Automation</li>
-          <li class="no"><span class="fck fck-x">&#10007;</span> Custom Branding</li>
+          <li><span class="fck fck-g">&#10003;</span>50 Leads per month</li>
+          <li><span class="fck fck-g">&#10003;</span>Inquiry Form</li>
+          <li><span class="fck fck-g">&#10003;</span>Admin Dashboard</li>
+          <li class="no"><span class="fck fck-x">&#10007;</span>WhatsApp Automation</li>
+          <li class="no"><span class="fck fck-x">&#10007;</span>Custom Branding</li>
         </ul>
         <button class="btn-outline" onclick="openMod('leadMod')">Get Started Free</button>
       </div>
-      <!-- Pro -->
       <div class="plan plan-pro">
         <div class="pop-badge">Most Popular</div>
         <div class="plan-lbl">Pro</div>
-        <div class="plan-price">&#8377;2,999 <sub>/mo</sub></div>
+        <div class="plan-price">&#8377;2,999<sub>/mo</sub></div>
         <div class="plan-desc">For serious schools</div>
         <ul class="plan-feats">
-          <li><span class="fck fck-o">&#10003;</span> Unlimited Leads</li>
-          <li><span class="fck fck-o">&#10003;</span> Full WhatsApp Automation</li>
-          <li><span class="fck fck-o">&#10003;</span> Custom Brochure Upload</li>
-          <li><span class="fck fck-o">&#10003;</span> Multi-user Admin Access</li>
-          <li><span class="fck fck-o">&#10003;</span> Priority Support</li>
+          <li><span class="fck fck-o">&#10003;</span>Unlimited Leads</li>
+          <li><span class="fck fck-o">&#10003;</span>Full WhatsApp Automation</li>
+          <li><span class="fck fck-o">&#10003;</span>Custom Brochure Upload</li>
+          <li><span class="fck fck-o">&#10003;</span>Multi-user Admin Access</li>
+          <li><span class="fck fck-o">&#10003;</span>Priority Support</li>
         </ul>
         <button class="btn-pro" onclick="openMod('leadMod')">Try Pro Free &mdash; 14 Days</button>
       </div>
-      <!-- Growth -->
       <div class="plan plan-grow">
         <div class="plan-lbl">Growth</div>
-        <div class="plan-price">&#8377;4,999 <sub>/mo</sub></div>
+        <div class="plan-price">&#8377;4,999<sub>/mo</sub></div>
         <div class="plan-desc">For multi-branch groups</div>
         <ul class="plan-feats">
-          <li><span class="fck fck-g">&#10003;</span> Up to 5 Branches</li>
-          <li><span class="fck fck-g">&#10003;</span> All Pro Features</li>
-          <li><span class="fck fck-g">&#10003;</span> Marketing Analytics</li>
-          <li><span class="fck fck-g">&#10003;</span> Dedicated Manager</li>
-          <li><span class="fck fck-g">&#10003;</span> Custom Domain</li>
+          <li><span class="fck fck-g">&#10003;</span>Up to 5 Branches</li>
+          <li><span class="fck fck-g">&#10003;</span>All Pro Features</li>
+          <li><span class="fck fck-g">&#10003;</span>Marketing Analytics</li>
+          <li><span class="fck fck-g">&#10003;</span>Dedicated Manager</li>
+          <li><span class="fck fck-g">&#10003;</span>Custom Domain</li>
         </ul>
         <button class="btn-outline" onclick="openMod('conMod')">Contact Sales</button>
       </div>
@@ -361,34 +366,30 @@ body { font-family: 'Inter', sans-serif; background: #f9f9fc; color: #1a1c1e; -w
   </div>
 </section>
 
-<!-- CONTACT -->
 <section class="sec" style="background:#f3f3f6;" id="contact">
   <div class="sec-in" style="text-align:center;">
     <span class="sec-badge b-ora">Book a Demo</span>
     <h2 style="margin-top:12px;">Book a Free Demo for Your School</h2>
-    <p class="sec-sub" style="margin-bottom:36px;">We will set everything up for you. Takes less than 5 minutes. No tech skills needed.</p>
-    <div class="contact-box">
+    <p class="sec-sub" style="margin-bottom:36px;">We will set everything up. Takes less than 5 minutes. No tech skills needed.</p>
+    <div class="con-box">
       <div class="ok-msg" id="conOk"></div>
       <div class="form-row">
         <div class="fg"><label for="cf_name">Your Name *</label><input type="text" id="cf_name" placeholder="Principal or Owner Name"/></div>
         <div class="fg"><label for="cf_phone">WhatsApp Number *</label><input type="tel" id="cf_phone" placeholder="9876543210"/></div>
       </div>
-      <div class="fg"><label for="cf_school">School / Center Name *</label><input type="text" id="cf_school" placeholder="Little Stars Preschool, Mumbai"/></div>
+      <div class="fg"><label for="cf_school">School Name *</label><input type="text" id="cf_school" placeholder="Little Stars Preschool"/></div>
       <div class="form-row">
-        <div class="fg"><label for="cf_city">City</label><input type="text" id="cf_city" placeholder="Mumbai, Pune, Delhi..."/></div>
+        <div class="fg"><label for="cf_city">City</label><input type="text" id="cf_city" placeholder="Mumbai, Pune..."/></div>
         <div class="fg"><label for="cf_plan">Plan Interest</label>
-          <select id="cf_plan"><option value="Free">Free Plan</option><option value="Pro" selected>Pro &mdash; &#8377;2,999/mo</option><option value="Growth">Growth &mdash; &#8377;4,999/mo</option></select>
+          <select id="cf_plan"><option value="Free">Free Plan</option><option value="Pro" selected>Pro &#8377;2,999/mo</option><option value="Growth">Growth &#8377;4,999/mo</option></select>
         </div>
       </div>
-      <button onclick="submitCF()" id="cfBtn" style="width:100%; background:#031635; color:#fff; border:none; padding:15px; border-radius:12px; font-weight:900; font-size:16px; cursor:pointer; font-family:inherit; margin-top:4px;">
-        Book My Free Demo
-      </button>
-      <p style="font-size:12px; color:#999; margin-top:12px;">We respond within 2 hours on WhatsApp. No spam, ever.</p>
+      <button onclick="submitCF()" id="cfBtn" style="width:100%;background:#031635;color:#fff;border:none;padding:15px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;margin-top:4px;">Book My Free Demo</button>
+      <p style="font-size:12px;color:#999;margin-top:12px;">We respond within 2 hours on WhatsApp. No spam, ever.</p>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
 <div class="cta-sec">
   <h2>Ready to fill your classrooms?</h2>
   <p>No credit card required. 14-day free trial. Setup in 5 minutes.</p>
@@ -398,52 +399,52 @@ body { font-family: 'Inter', sans-serif; background: #f9f9fc; color: #1a1c1e; -w
 
 </div><!-- end landingPage -->
 
-<!-- ADMIN -->
-<div class="admin-wrap" id="adminDash">
-  <nav class="admin-nav">
+<!-- ADMIN DASHBOARD -->
+<div class="adm" id="adminDash">
+  <nav class="adm-nav">
     <div>
-      <div class="admin-brand">School Growth System</div>
-      <div class="admin-sub" id="adminEmail">Admin Dashboard</div>
+      <div class="adm-brand">School Growth System</div>
+      <div class="adm-sub" id="adminEmail">Admin Dashboard</div>
     </div>
     <button class="btn-logout" onclick="doLogout()">&#8592; Logout</button>
   </nav>
-  <div class="admin-body">
-    <div style="font-size:22px; font-weight:900; color:#031635; margin-bottom:18px;">Lead Dashboard</div>
+  <div class="adm-body">
+    <div style="font-size:22px;font-weight:900;color:#031635;margin-bottom:18px;">Lead Dashboard</div>
     <div class="stats-grid">
-      <div class="stat-card" style="border-left:4px solid #3b82f6;"><div class="stat-num" id="st_tot">&#8212;</div><div class="stat-lbl">Total Leads</div></div>
-      <div class="stat-card" style="border-left:4px solid #eab308;"><div class="stat-num" id="st_new">&#8212;</div><div class="stat-lbl">New</div></div>
-      <div class="stat-card" style="border-left:4px solid #22c55e;"><div class="stat-num" id="st_vis">&#8212;</div><div class="stat-lbl">Visited</div></div>
-      <div class="stat-card" style="border-left:4px solid #fb7800;"><div class="stat-num" id="st_reg">&#8212;</div><div class="stat-lbl">Registered</div></div>
+      <div class="stat-card" style="border-left:4px solid #3b82f6;"><div class="stat-num" id="st_tot">0</div><div class="stat-lbl">Total Leads</div></div>
+      <div class="stat-card" style="border-left:4px solid #eab308;"><div class="stat-num" id="st_new">0</div><div class="stat-lbl">New</div></div>
+      <div class="stat-card" style="border-left:4px solid #22c55e;"><div class="stat-num" id="st_vis">0</div><div class="stat-lbl">Visited</div></div>
+      <div class="stat-card" style="border-left:4px solid #fb7800;"><div class="stat-num" id="st_reg">0</div><div class="stat-lbl">Registered</div></div>
     </div>
-    <div class="action-bar">
-      <div class="filter-grp">
+    <div class="act-bar">
+      <div class="filt-grp">
         <button class="btn-f on" id="ff_all" onclick="filt('all')">All</button>
         <button class="btn-f" id="ff_New" onclick="filt('New')">New</button>
         <button class="btn-f" id="ff_Contacted" onclick="filt('Contacted')">Contacted</button>
         <button class="btn-f" id="ff_Visited" onclick="filt('Visited')">Visited</button>
         <button class="btn-f" id="ff_Registered" onclick="filt('Registered')">Registered</button>
       </div>
-      <div class="action-grp">
+      <div class="act-grp">
         <button class="btn-add" onclick="openMod('addMod')">+ Add Lead</button>
         <button class="btn-exp" onclick="doExport()">&#8595; Export</button>
         <button class="btn-exp" onclick="loadLeads()" title="Refresh">&#8635;</button>
       </div>
     </div>
-    <div class="loading-box" id="ldBox">Loading leads...</div>
+    <div class="ld-box" id="ldBox">Loading leads...</div>
     <div id="leadsBox"></div>
   </div>
 </div>
 
 <!-- FOOTER -->
 <footer class="footer" id="siteFoot">
-  <div class="footer-grid">
+  <div class="foot-grid">
     <div>
       <div class="f-brand">School Growth System</div>
-      <p class="f-desc">The all-in-one admissions automation platform for Indian preschools and daycare centers. Grow your admissions, reduce manual work.</p>
+      <p class="f-desc">The all-in-one admissions automation platform for Indian preschools and daycare centers.</p>
       <a class="btn-wa" href="https://wa.me/918767282766" target="_blank">&#128172; WhatsApp Us</a>
     </div>
     <div>
-      <div class="f-col-ttl">Quick Links</div>
+      <div class="f-ttl">Quick Links</div>
       <div class="f-links">
         <a href="#home">Home</a>
         <a href="#features">Features</a>
@@ -452,18 +453,18 @@ body { font-family: 'Inter', sans-serif; background: #f9f9fc; color: #1a1c1e; -w
       </div>
     </div>
     <div>
-      <div class="f-col-ttl">Legal</div>
+      <div class="f-ttl">Legal</div>
       <div class="f-links">
         <a href="#" onclick="showToast('Coming soon!')">Privacy Policy</a>
         <a href="#" onclick="showToast('Coming soon!')">Terms of Service</a>
-        <a href="/cdn-cgi/l/email-protection#e58481888c8ba596868d8a8a8982978a92918dcb8c8b">Support Email</a>
+        <a href="mailto:admin@schoolgrowth.in">Support Email</a>
       </div>
     </div>
   </div>
-  <div class="f-bottom">&copy; 2025 School Growth System. All rights reserved. Made with love for Indian Schools.</div>
+  <div class="foot-btm">&copy; 2025 School Growth System. All rights reserved. Made with love for Indian Schools.</div>
 </footer>
 
-<!-- MODAL: Lead Capture -->
+<!-- MODAL: Lead Form -->
 <div class="modal-ov" id="leadMod" onclick="bgCls(event,'leadMod')">
   <div class="modal-box" onclick="event.stopPropagation()">
     <div class="modal-hd">
@@ -495,8 +496,8 @@ body { font-family: 'Inter', sans-serif; background: #f9f9fc; color: #1a1c1e; -w
     </div>
     <div class="modal-bd">
       <div class="err-box" id="loginErr"></div>
-      <div class="fg"><label for="li_email">Email</label><input type="email" id="li_email" placeholder="admin@schoolgrowth.in"/></div>
-      <div class="fg"><label for="li_pass">Password</label><input type="password" id="li_pass" placeholder="Your password" onkeydown="if(event.key==='Enter'){doLogin()}"/></div>
+      <div class="fg"><label for="li_email">Email</label><input type="email" id="li_email" placeholder="Enter your email"/></div>
+      <div class="fg"><label for="li_pass">Password</label><input type="password" id="li_pass" placeholder="Enter your password" onkeydown="if(event.key==='Enter'){doLogin()}"/></div>
       <button onclick="doLogin()" id="loginBtn" style="width:100%;background:#031635;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;">Login to Dashboard</button>
     </div>
   </div>
@@ -537,13 +538,13 @@ body { font-family: 'Inter', sans-serif; background: #f9f9fc; color: #1a1c1e; -w
     <div class="modal-bd" style="text-align:center;">
       <div style="font-size:48px;margin-bottom:12px;">&#128172;</div>
       <p style="color:#44474e;margin-bottom:22px;font-size:15px;line-height:1.6;">For Growth plan and multi-branch pricing, chat with us on WhatsApp. We respond in minutes!</p>
-      <a href="https://wa.me/918767282766?text=Hi%2C%20I%27m%20interested%20in%20the%20Growth%20Plan" target="_blank" style="display:block;background:#16a34a;color:#fff;padding:14px;border-radius:12px;font-weight:900;font-size:16px;text-decoration:none;">Chat on WhatsApp</a>
-      <p style="font-size:12px;color:#999;margin-top:12px;">or email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bfdedbd2d6d1ffccdcd7d0d0d3d8cdd0c8cbd791d6d1">[email&#160;protected]</a></p>
+      <a href="https://wa.me/918767282766?text=Hi%2C%20interested%20in%20Growth%20Plan" target="_blank" style="display:block;background:#16a34a;color:#fff;padding:14px;border-radius:12px;font-weight:900;font-size:16px;text-decoration:none;">Chat on WhatsApp</a>
+      <p style="font-size:12px;color:#999;margin-top:12px;">or email: admin@schoolgrowth.in</p>
     </div>
   </div>
 </div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 'use strict';
 var allLeads = [];
 var curFilt = 'all';
@@ -557,14 +558,14 @@ function showToast(msg, type) {
   setTimeout(function() { el.classList.remove('show'); }, 3500);
 }
 
-var navIsOpen = false;
+var navOpen = false;
 function togNav() {
-  navIsOpen = !navIsOpen;
+  navOpen = !navOpen;
   var nav = document.getElementById('mobNav');
   var h1 = document.getElementById('hh1');
   var h2 = document.getElementById('hh2');
   var h3 = document.getElementById('hh3');
-  if (navIsOpen) {
+  if (navOpen) {
     nav.classList.add('open');
     h1.style.transform = 'translateY(7px) rotate(45deg)';
     h2.style.opacity = '0';
@@ -577,7 +578,7 @@ function togNav() {
   }
 }
 function closeNav() {
-  navIsOpen = false;
+  navOpen = false;
   document.getElementById('mobNav').classList.remove('open');
   document.getElementById('hh1').style.transform = '';
   document.getElementById('hh2').style.opacity = '1';
@@ -585,12 +586,12 @@ function closeNav() {
 }
 
 function openMod(id) {
-  document.getElementById(id).classList.add('open');
-  document.body.style.overflow = 'hidden';
+  var el = document.getElementById(id);
+  if (el) { el.classList.add('open'); document.body.style.overflow = 'hidden'; }
 }
 function closeMod(id) {
-  document.getElementById(id).classList.remove('open');
-  document.body.style.overflow = '';
+  var el = document.getElementById(id);
+  if (el) { el.classList.remove('open'); document.body.style.overflow = ''; }
 }
 function bgCls(e, id) {
   if (e.target === document.getElementById(id)) { closeMod(id); }
@@ -600,15 +601,14 @@ function g(id) { return document.getElementById(id); }
 function v(id) { var el = g(id); return el ? el.value.trim() : ''; }
 function clr(ids) { for (var i = 0; i < ids.length; i++) { var el = g(ids[i]); if (el) { el.value = ''; } } }
 function txt(id, t) { var el = g(id); if (el) { el.textContent = t; } }
-function esc(str) { return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function csvQ(v) { return String(v || '').replace(/"/g,'""'); }
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function csvQ(s) { return String(s||'').replace(/"/g,'""'); }
 function setBtn(id, loading, label) {
   var btn = g(id);
   if (!btn) { return; }
   btn.disabled = loading;
   btn.innerHTML = loading ? '<span class="spin"></span>' + label : label;
 }
-
 function getLocal() {
   try { return JSON.parse(localStorage.getItem('sgs_leads') || '[]'); } catch(e) { return []; }
 }
@@ -630,24 +630,29 @@ function insertLead(lead, cb) {
 }
 
 function submitLF() {
-  var name = v('lf_name'); var phone = v('lf_phone'); var school = v('lf_school');
+  var name = v('lf_name');
+  var phone = v('lf_phone');
+  var school = v('lf_school');
   if (!name || !phone || !school) { showToast('Please fill Name, Phone and School!', 'err'); return; }
   setBtn('lfBtn', true, 'Submitting...');
   insertLead({ name: name, phone: phone, school: school, city: v('lf_city'), plan: v('lf_plan'), status: 'New', note: 'From Demo Form' }, function(err) {
     setBtn('lfBtn', false, 'Submit and Book Demo');
     if (err) { showToast('Error: ' + err, 'err'); return; }
-    closeMod('leadMod'); clr(['lf_name','lf_phone','lf_school','lf_city']);
+    closeMod('leadMod');
+    clr(['lf_name','lf_phone','lf_school','lf_city']);
     showToast('Demo booked! We will contact you on WhatsApp shortly.', 'ok');
   });
 }
 
 function submitCF() {
-  var name = v('cf_name'); var phone = v('cf_phone'); var school = v('cf_school');
+  var name = v('cf_name');
+  var phone = v('cf_phone');
+  var school = v('cf_school');
   if (!name || !phone || !school) { showToast('Please fill Name, Phone and School!', 'err'); return; }
   setBtn('cfBtn', true, 'Submitting...');
   insertLead({ name: name, phone: phone, school: school, city: v('cf_city'), plan: v('cf_plan'), status: 'New', note: 'From Contact Page' }, function(err) {
     setBtn('cfBtn', false, 'Book My Free Demo');
-    if (err) { showToast('Error saving. Try WhatsApp instead.', 'err'); return; }
+    if (err) { showToast('Error. Try WhatsApp instead.', 'err'); return; }
     var ok = g('conOk');
     ok.textContent = 'Thank you ' + name + '! We will contact you on WhatsApp within 2 hours.';
     ok.style.display = 'block';
@@ -660,21 +665,29 @@ function submitCF() {
 function doLogin() {
   var email = v('li_email');
   var pass = g('li_pass') ? g('li_pass').value : '';
-  var err = g('loginErr');
-  err.style.display = 'none';
-  if (!email || !pass) { err.textContent = 'Enter email and password.'; err.style.display = 'block'; return; }
+  var errEl = g('loginErr');
+  errEl.style.display = 'none';
+  if (!email || !pass) { errEl.textContent = 'Enter email and password.'; errEl.style.display = 'block'; return; }
   if (!sbClient) {
-    err.textContent = 'Supabase not configured. Add SUPABASE_URL and ANON_KEY to the HTML first.';
-    err.style.display = 'block'; return;
+    errEl.textContent = 'Supabase not configured. Add your SUPABASE_URL and ANON_KEY to the HTML file.';
+    errEl.style.display = 'block';
+    return;
   }
   setBtn('loginBtn', true, 'Logging in...');
   sbClient.auth.signInWithPassword({ email: email, password: pass }).then(function(res) {
     setBtn('loginBtn', false, 'Login to Dashboard');
-    if (res.error) { err.textContent = res.error.message || 'Wrong email or password.'; err.style.display = 'block'; }
-    else { curUser = res.data.user; closeMod('loginMod'); showAdmin(); }
+    if (res.error) {
+      errEl.textContent = res.error.message || 'Wrong email or password.';
+      errEl.style.display = 'block';
+    } else {
+      curUser = res.data.user;
+      closeMod('loginMod');
+      showAdmin();
+    }
   }).catch(function(e) {
     setBtn('loginBtn', false, 'Login to Dashboard');
-    err.textContent = 'Login error: ' + e.message; err.style.display = 'block';
+    errEl.textContent = 'Login error: ' + e.message;
+    errEl.style.display = 'block';
   });
 }
 
@@ -694,7 +707,7 @@ function doLogout() {
   g('landingPage').style.display = 'block';
   g('siteFoot').style.display = 'block';
   g('mainNav').style.display = 'block';
-  showToast('Logged out.');
+  showToast('Logged out successfully.');
 }
 
 function loadLeads() {
@@ -713,10 +726,13 @@ function updStatus(id, status) {
   if (!sbClient) {
     var ls = getLocal();
     for (var i = 0; i < ls.length; i++) { if (ls[i].id == id) { ls[i].status = status; break; } }
-    saveLocal(ls); allLeads = ls; render(); showToast('Status: ' + status, 'ok'); return;
+    saveLocal(ls); allLeads = ls; render();
+    showToast('Status: ' + status, 'ok');
+    return;
   }
   sbClient.from('leads').update({ status: status }).eq('id', id).then(function(res) {
-    if (res.error) { showToast('Update error.', 'err'); } else { showToast('Status: ' + status, 'ok'); loadLeads(); }
+    if (res.error) { showToast('Update error.', 'err'); }
+    else { showToast('Status: ' + status, 'ok'); loadLeads(); }
   });
 }
 
@@ -724,22 +740,28 @@ function delLead(id) {
   if (!confirm('Delete this lead?')) { return; }
   if (!sbClient) {
     var ls = getLocal().filter(function(l) { return l.id != id; });
-    saveLocal(ls); allLeads = ls; render(); showToast('Deleted.'); return;
+    saveLocal(ls); allLeads = ls; render();
+    showToast('Deleted.');
+    return;
   }
   sbClient.from('leads').delete().eq('id', id).then(function(res) {
-    if (res.error) { showToast('Delete error.', 'err'); } else { showToast('Deleted.'); loadLeads(); }
+    if (res.error) { showToast('Delete error.', 'err'); }
+    else { showToast('Deleted.'); loadLeads(); }
   });
 }
 
 function saveNewLead() {
-  var name = v('al_name'); var phone = v('al_phone');
+  var name = v('al_name');
+  var phone = v('al_phone');
   if (!name || !phone) { showToast('Name and Phone required!', 'err'); return; }
   setBtn('addBtn', true, 'Saving...');
   insertLead({ name: name, phone: phone, age: v('al_age'), program: v('al_prog'), status: v('al_stat'), note: v('al_note'), school: '', city: '', plan: 'Manual' }, function(err) {
     setBtn('addBtn', false, 'Save Lead');
     if (err) { showToast('Error: ' + err, 'err'); return; }
-    closeMod('addMod'); clr(['al_name','al_phone','al_age','al_note']);
-    showToast('Lead added!', 'ok'); loadLeads();
+    closeMod('addMod');
+    clr(['al_name','al_phone','al_age','al_note']);
+    showToast('Lead added!', 'ok');
+    loadLeads();
   });
 }
 
@@ -753,51 +775,62 @@ function filt(f) {
   render();
 }
 
-var BADGE_MAP = { New: 'b-new', Contacted: 'b-con', Visited: 'b-vis', Registered: 'b-reg' };
-var ACT_STYLE = {
-  New: 'background:#dbeafe;color:#1d4ed8;',
-  Contacted: 'background:#fef9c3;color:#a16207;',
-  Visited: 'background:#dcfce7;color:#15803d;',
-  Registered: 'background:#ede9fe;color:#6d28d9;'
+var BDGE = { New:'b-new', Contacted:'b-con', Visited:'b-vis', Registered:'b-reg' };
+var ASTYLE = {
+  New:'background:#dbeafe;color:#1d4ed8;',
+  Contacted:'background:#fef9c3;color:#a16207;',
+  Visited:'background:#dcfce7;color:#15803d;',
+  Registered:'background:#ede9fe;color:#6d28d9;'
 };
-var ALL_STATS = ['New','Contacted','Visited','Registered'];
+var STATS = ['New','Contacted','Visited','Registered'];
 
 function render() {
   var data = curFilt === 'all' ? allLeads : allLeads.filter(function(l) { return l.status === curFilt; });
-  var tot = allLeads.length; var nw = 0; var vi = 0; var re = 0;
+  var tot = allLeads.length;
+  var nw = 0;
+  var vi = 0;
+  var re = 0;
   for (var i = 0; i < allLeads.length; i++) {
     if (allLeads[i].status === 'New') { nw++; }
     if (allLeads[i].status === 'Visited') { vi++; }
     if (allLeads[i].status === 'Registered') { re++; }
   }
-  txt('st_tot', tot); txt('st_new', nw); txt('st_vis', vi); txt('st_reg', re);
-
+  txt('st_tot', tot);
+  txt('st_new', nw);
+  txt('st_vis', vi);
+  txt('st_reg', re);
   var c = g('leadsBox');
   if (!data.length) {
-    c.innerHTML = '<div class="empty-st">No leads found. Share your inquiry form to start collecting!</div>';
+    c.innerHTML = '<div class="empty-st">No leads yet. Share your inquiry form to start collecting!</div>';
     return;
   }
   var html = '';
   for (var j = 0; j < data.length; j++) {
     var l = data[j];
     var ds = '';
-    if (l.created_at) { var d = new Date(l.created_at); ds = d.getDate() + '/' + (d.getMonth()+1) + '/' + d.getFullYear(); }
-    var bc = BADGE_MAP[l.status] || 'b-new';
+    if (l.created_at) {
+      var d = new Date(l.created_at);
+      ds = d.getDate() + '/' + (d.getMonth()+1) + '/' + d.getFullYear();
+    }
+    var bc = BDGE[l.status] || 'b-new';
     var acts = '';
-    for (var s = 0; s < ALL_STATS.length; s++) {
-      if (ALL_STATS[s] !== l.status) {
-        var sc = ALL_STATS[s];
-        var as = ACT_STYLE[sc] || '';
+    for (var s = 0; s < STATS.length; s++) {
+      if (STATS[s] !== l.status) {
+        var sc = STATS[s];
+        var as = ASTYLE[sc] || '';
         acts += '<button style="' + as + 'border:none;border-radius:7px;padding:7px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;" onclick="updStatus(\'' + l.id + '\',\'' + sc + '\')">' + sc + '</button>';
       }
     }
     acts += '<button style="background:#fef2f2;color:#b91c1c;border:none;border-radius:7px;padding:7px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;" onclick="delLead(\'' + l.id + '\')">Delete</button>';
-    html += '<div class="lead-card"><div class="lc-top"><span class="lc-name">' + esc(l.name) + '</span><span class="badge ' + bc + '">' + esc(l.status || 'New') + '</span></div>';
-    html += '<a class="lc-phone" href="tel:' + esc(l.phone) + '">' + esc(l.phone) + '</a>';
+    html += '<div class="lc">';
+    html += '<div class="lc-top"><span class="lc-name">' + esc(l.name) + '</span><span class="badge ' + bc + '">' + esc(l.status||'New') + '</span></div>';
+    html += '<a class="lc-ph" href="tel:' + esc(l.phone) + '">' + esc(l.phone) + '</a>';
     if (l.school) { html += '<div class="lc-meta">' + esc(l.school) + (l.city ? ', ' + esc(l.city) : '') + '</div>'; }
     if (l.program || l.plan) { html += '<div class="lc-meta">' + esc(l.program || l.plan) + '</div>'; }
     if (l.note) { html += '<div class="lc-note">' + esc(l.note) + '</div>'; }
-    html += '<div class="lc-date">' + ds + '</div><div class="lc-acts">' + acts + '</div></div>';
+    html += '<div class="lc-date">' + ds + '</div>';
+    html += '<div class="lc-acts">' + acts + '</div>';
+    html += '</div>';
   }
   c.innerHTML = html;
 }
@@ -812,4 +845,15 @@ function doExport() {
   }
   var blob = new Blob([csv], { type: 'text/csv' });
   var url = URL.createObjectURL(blob);
-  var a =
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'leads_' + new Date().toISOString().slice(0,10) + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Leads exported!', 'ok');
+}
+</script>
+</body>
+</html>
