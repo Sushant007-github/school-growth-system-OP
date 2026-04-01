@@ -10,8 +10,8 @@
 
 <!-- SUPABASE CONFIG — Replace with your values from supabase.com -->
 <script>
-  var SUPABASE_URL = 'https://ghsukstjsaklhdperzkb.supabase.co';
-  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdoc3Vrc3Rqc2FrbGhkcGVyemtiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5ODU0MjksImV4cCI6MjA5MDU2MTQyOX0.X6dWIWsoYUUG_Arc6GpcwTLZRAy2jkPfdLySDS_vAOM';
+  var SUPABASE_URL = 'PASTE_YOUR_SUPABASE_URL_HERE';
+  var SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
   var sbClient = null;
   try {
     if (SUPABASE_URL.indexOf('PASTE') === -1) {
@@ -207,7 +207,7 @@ body { font-family: 'Inter', sans-serif; background: #f9f9fc; color: #1a1c1e; -w
 <div class="toast" id="toast"></div>
 
 <!-- NAV -->
-<nav class="nav-wrap">
+<nav class="nav-wrap" id="mainNav">
   <div class="nav-inner">
     <div class="nav-logo">School<br/><span>Growth System</span></div>
     <div class="nav-links">
@@ -456,7 +456,7 @@ body { font-family: 'Inter', sans-serif; background: #f9f9fc; color: #1a1c1e; -w
       <div class="f-links">
         <a href="#" onclick="showToast('Coming soon!')">Privacy Policy</a>
         <a href="#" onclick="showToast('Coming soon!')">Terms of Service</a>
-        <a href="mailto:admin@schoolgrowth.in">Support Email</a>
+        <a href="/cdn-cgi/l/email-protection#e58481888c8ba596868d8a8a8982978a92918dcb8c8b">Support Email</a>
       </div>
     </div>
   </div>
@@ -498,10 +498,6 @@ body { font-family: 'Inter', sans-serif; background: #f9f9fc; color: #1a1c1e; -w
       <div class="fg"><label for="li_email">Email</label><input type="email" id="li_email" placeholder="admin@schoolgrowth.in"/></div>
       <div class="fg"><label for="li_pass">Password</label><input type="password" id="li_pass" placeholder="Your password" onkeydown="if(event.key==='Enter'){doLogin()}"/></div>
       <button onclick="doLogin()" id="loginBtn" style="width:100%;background:#031635;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;">Login to Dashboard</button>
-      <div style="margin-top:16px;background:#fff8f0;border-radius:10px;padding:12px 14px;font-size:12px;color:#031635;line-height:1.8;">
-        <strong>Use your Supabase admin email and password.</strong><br/>
-        Created in Supabase &rarr; Authentication &rarr; Users.
-      </div>
     </div>
   </div>
 </div>
@@ -542,12 +538,12 @@ body { font-family: 'Inter', sans-serif; background: #f9f9fc; color: #1a1c1e; -w
       <div style="font-size:48px;margin-bottom:12px;">&#128172;</div>
       <p style="color:#44474e;margin-bottom:22px;font-size:15px;line-height:1.6;">For Growth plan and multi-branch pricing, chat with us on WhatsApp. We respond in minutes!</p>
       <a href="https://wa.me/918767282766?text=Hi%2C%20I%27m%20interested%20in%20the%20Growth%20Plan" target="_blank" style="display:block;background:#16a34a;color:#fff;padding:14px;border-radius:12px;font-weight:900;font-size:16px;text-decoration:none;">Chat on WhatsApp</a>
-      <p style="font-size:12px;color:#999;margin-top:12px;">or email: admin@schoolgrowth.in</p>
+      <p style="font-size:12px;color:#999;margin-top:12px;">or email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bfdedbd2d6d1ffccdcd7d0d0d3d8cdd0c8cbd791d6d1">[email&#160;protected]</a></p>
     </div>
   </div>
 </div>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 'use strict';
 var allLeads = [];
 var curFilt = 'all';
@@ -685,6 +681,7 @@ function doLogin() {
 function showAdmin() {
   g('landingPage').style.display = 'none';
   g('siteFoot').style.display = 'none';
+  g('mainNav').style.display = 'none';
   g('adminDash').style.display = 'block';
   if (curUser) { txt('adminEmail', curUser.email); }
   loadLeads();
@@ -696,6 +693,7 @@ function doLogout() {
   g('adminDash').style.display = 'none';
   g('landingPage').style.display = 'block';
   g('siteFoot').style.display = 'block';
+  g('mainNav').style.display = 'block';
   showToast('Logged out.');
 }
 
@@ -814,11 +812,4 @@ function doExport() {
   }
   var blob = new Blob([csv], { type: 'text/csv' });
   var url = URL.createObjectURL(blob);
-  var a = document.createElement('a');
-  a.href = url; a.download = 'leads_' + new Date().toISOString().slice(0,10) + '.csv';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-  showToast('Exported!', 'ok');
-}
-</script>
-</body>
-</html>
+  var a =
